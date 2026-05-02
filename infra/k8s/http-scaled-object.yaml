@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: romantic-sinoussi-0479cde847-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-3e28c8-coll-50a8a1c35d0b4500849471724400d3c6/ # e.g. /infallible-naveen-... romantic-sinoussi-0479cde847/
+  scaleTargetRef:
+    name: romantic-sinoussi-0479cde847-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: romantic-sinoussi-0479cde847-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
